@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Мои работы: редактор</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.ed{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;padding-block:36px 80px;align-items:start}
+.ed h1{font-size:34px}.bar2{position:sticky;top:0;z-index:5}.bar2 .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:12px}.bar2 b{margin-right:auto;font:700 20px var(--disp)}
+#list{list-style:none;padding:0;margin:20px 0;display:grid;gap:8px}#list li{display:flex;gap:4px;align-items:center;background:var(--soft);border-radius:12px;padding:4px}#list li.on{box-shadow:inset 0 0 0 2.500px var(--ink)}
+#list button{border:0;background:none;min-height:44px;min-width:40px;border-radius:9px}#list .n{flex:1;text-align:left;padding:0 12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#list button:hover{background:var(--line)}
+#f input:not([type=checkbox]),#f textarea,#f select{box-shadow:inset 0 0 0 1.500px #a9a8b2}#f label{margin-bottom:-10px}#f .two label{margin-bottom:8px}#f .check{margin:0}
+.drop{border:2.500px dashed var(--mute);border-radius:16px;padding:28px;text-align:center;cursor:pointer;margin:0!important}.drop.over{background:var(--soft)}.drop input{position:absolute;opacity:0;width:1px!important;min-height:0!important}
+#pics{display:flex;flex-wrap:wrap;gap:10px}#pics button{border:0;padding:0;background:none;position:relative;border-radius:10px;overflow:hidden}#pics img{height:96px;display:block}#pics span{position:absolute;inset:auto 0 0;background:#000b;color:#fff;font-size:14px;padding:2px}
+@media(max-width:800px){.ed{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="field bar2"><div class="wrap"><b>Мои работы</b><a href="index.html" class="btn ghost">Открыть сайт</a><button class="btn" id="save" type="button">Сохранить works.js</button></div></header>
+<main class="wrap ed">
+  <div><h1>Список</h1><ul id="list"></ul><button class="btn ghost" id="add" type="button">Добавить работу</button>
+  <p class="note">Когда закончите, нажмите «Сохранить works.js» и замените файл js/works.js в папке сайта. Без этого изменения пропадут.</p></div>
+  <form id="f">
+    <label class="drop" id="drop">Перетащите скриншоты сюда или нажмите, чтобы выбрать<input type="file" id="files" accept="image/*" multiple></label>
+    <div id="pics"></div>
+    <label for="title">Название</label><input id="title">
+    <label for="summary">Коротко, что это</label><input id="summary">
+    <div class="two"><div><label for="category">Категория</label><input id="category" list="cl"><datalist id="cl"></datalist></div><div><label for="year">Год</label><input id="year" inputmode="numeric"></div></div>
+    <label for="url">Ссылка на сайт</label><input id="url" type="url" placeholder="https://">
+    <label for="task">Задача клиента</label><textarea id="task" rows="3"></textarea>
+    <label for="solution">Что вы сделали</label><textarea id="solution" rows="3"></textarea>
+    <label for="features">Возможности, каждая с новой строки</label><textarea id="features" rows="4"></textarea>
+    <div class="two"><div><label for="demo">Готовый макет, если нет скриншота</label><select id="demo"></select></div><label class="check"><input type="checkbox" id="concept">Это концепт, а не заказ</label></div>
+  </form>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/works.js"></script><script src="js/demo.js"></script>
+<script>
+{
+  const { N, esc } = DEMO, $ = i => document.getElementById(i), W = structuredClone(window.WORKS || []);
+  const keys = ['title', 'summary', 'category', 'year', 'url', 'task', 'solution', 'demo'];
+  let cur = 0, dirty = false, tt, gone;
+  const toast = m => { $('toast').textContent = m; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), 4000); };
+  $('demo').innerHTML = Object.entries(N).map(([k, n]) => `<option value="${k}">${n.label}</option>`).join('');
+  const list = () => {
+    $('list').innerHTML = W.map((w, i) => `<li class="${i === cur ? 'on' : ''}"><button class="n" data-i="${i}">${esc(w.title || 'Без названия')}</button><button data-up="${i}" aria-label="Выше">↑</button><button data-dn="${i}" aria-label="Ниже">↓</button><button data-rm="${i}" aria-label="Удалить">✕</button></li>`).join('') + (gone ? '<li><button class="n" data-undo>Вернуть удалённую</button></li>' : '');
+    $('cl').innerHTML = [...new Set(W.map(w => w.category))].map(c => `<option value="${esc(c)}">`).join('');
+  };
+  const pics = () => $('pics').innerHTML = (W[cur]?.images || []).map((s, i) => `<button type="button" data-p="${i}"><img src="${esc(s)}" alt="Скриншот ${i + 1}"><span>Убрать</span></button>`).join('');
+  const show = () => { const w = W[cur]; $('f').hidden = !w; $('f').style.display = w ? '' : 'none'; list(); if (!w) return; keys.forEach(k => $(k).value = w[k] || (k === 'demo' ? 'tour' : '')); $('features').value = (w.features || []).join('\n'); $('concept').checked = !!w.concept; pics(); };
+  $('f').onsubmit = e => e.preventDefault();
+  $('f').oninput = e => { const w = W[cur], k = e.target.id; if (k === 'files') return; dirty = true; if (k === 'features') w.features = e.target.value.split('\n').map(s => s.trim()).filter(Boolean); else if (k === 'concept') w.concept = e.target.checked; else w[k] = e.target.value; if (k === 'title') list(); };
+  $('add').onclick = () => { W.unshift({ id: 'work-' + Date.now().toString(36), title: '', category: '', year: String(new Date().getFullYear()), concept: false, demo: 'tour', images: [], url: '', summary: '', task: '', solution: '', features: [] }); cur = 0; dirty = true; show(); $('title').focus(); };
+  $('list').onclick = e => {
+    const d = e.target.dataset, mv = (a, b) => { if (b < 0 || b >= W.length) return; [W[a], W[b]] = [W[b], W[a]]; cur = b; dirty = true; };
+    if (d.i) cur = +d.i; if (d.up) mv(+d.up, +d.up - 1); if (d.dn) mv(+d.dn, +d.dn + 1);
+    if (d.rm) { gone = [+d.rm, W.splice(+d.rm, 1)[0]]; cur = Math.max(0, Math.min(cur, W.length - 1)); dirty = true; }
+    if ('undo' in d) { W.splice(gone[0], 0, gone[1]); cur = gone[0]; gone = null; } show();
+  };
+  $('pics').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { W[cur].images.splice(+b.dataset.p, 1); dirty = true; pics(); } };
+  /* скриншоты сжимаются и сохраняются прямо внутри works.js */
+  const load = async files => {
+    const w = W[cur]; w.images ||= [];
+    for (const f of files) try {
+      const b = await createImageBitmap(f), k = Math.min(1, 1600 / b.width), c = document.createElement('canvas'); c.width = b.width * k; c.height = Math.min(b.height * k, 2400);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, b.height * k); w.images.push(c.toDataURL('image/jpeg', .84)); dirty = true;
+    } catch { toast(`Не удалось открыть «${f.name}». Подойдут JPG, PNG и WebP`); }
+    if (w === W[cur]) pics();
+  };
+  $('files').onchange = async e => { await load([...e.target.files]); e.target.value = ''; };
+  $('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over'); }; $('drop').ondragleave = () => $('drop').classList.remove('over');
+  $('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); load([...e.dataTransfer.files]); };
+  $('save').onclick = async () => {
+    const code = '/* Мои работы. Редактировать удобнее через admin.html */\nwindow.WORKS = ' + JSON.stringify(W, null, 2) + ';\n';
+    try {
+      if (window.showSaveFilePicker) { const h = await showSaveFilePicker({ suggestedName: 'works.js', types: [{ accept: { 'text/javascript': ['.js'] } }] }), s = await h.createWritable(); await s.write(code); await s.close(); toast('Сохранено. Обновите сайт'); }
+      else { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([code], { type: 'text/javascript' })); a.download = 'works.js'; a.click(); toast('Файл скачан. Положите его в папку js вместо старого'); }
+      dirty = false;
+    } catch (e) { if (e.name !== 'AbortError') toast('Не удалось сохранить: ' + e.message); }
+  };
+  addEventListener('beforeunload', e => dirty && e.preventDefault());
+  show();
+}
+</script>
+</body>
+</html>

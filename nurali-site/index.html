@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Нурали Батырбеков, сайты на заказ</title>
+<meta name="description" content="Разрабатываю сайты на заказ в Бишкеке: лендинги, сайты компаний, интернет-магазины. Примерьте сайт на свой бизнес и рассчитайте цену.">
+<meta property="og:title" content="Нурали Батырбеков, сайты на заказ">
+<meta property="og:description" content="Впишите название бизнеса и посмотрите, каким будет ваш сайт.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0e10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0e10'/%3E%3Cpath d='M8 24V8h4l8 10V8h4v16h-4L12 14v10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#works">Перейти к работам</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">Нурали Батырбеков</a>
+    <nav id="menu">
+      <a href="#works">Работы</a><a href="#redesign">До и после</a><a href="#price">Цена</a><a href="#process">Как работаю</a><a href="#contact">Контакты</a>
+    </nav>
+    <button class="icon" id="themeBtn" type="button" aria-label="Сменить тему"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+    <button class="icon burger" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero field">
+    <div class="shot" id="stage">
+      <img class="photo" src="img/hero.jpg" width="2400" height="1350" alt="Ноутбук и телефон на чёрном мраморном столе, на экранах открыт сайт" fetchpriority="high">
+      <div class="scr lap" id="big"></div><div class="scr tel" id="small"></div>
+    </div>
+    <div class="wrap intro">
+      <h1>Разрабатываю сайты на заказ</h1>
+      <p>Меня зовут Нурали, я разработчик из Бишкека. Впишите название своего бизнеса и посмотрите, как будет выглядеть ваш сайт.</p>
+      <form id="nameForm" autocomplete="off"><label for="biz">Название бизнеса</label><input id="biz" maxlength="22" placeholder="Например, Ала-Тоо Тур"><a class="btn wa" data-wa="hero" href="#contact">Хочу такой сайт</a></form>
+    </div>
+    <form class="wrap tools" id="tryForm">
+      <fieldset><legend>Сфера</legend><div class="chips" id="niches"></div></fieldset>
+      <fieldset><legend>Цвет кнопок</legend><div class="dots" id="colors"></div></fieldset>
+      <fieldset><legend>Стиль</legend><div class="chips" id="moods"></div></fieldset>
+    </form>
+  </section>
+
+  <section class="band" id="works">
+    <div class="wrap">
+      <div class="head"><h2>Работы</h2><div class="chips" id="cats"></div></div>
+      <div class="works" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band soft" id="redesign">
+    <div class="wrap pair">
+      <div><h2>Старый сайт можно спасти</h2>
+        <p>Потяните ползунок. Слева сайт, с которого уходят, справа тот же бизнес после переделки: понятный первый экран, крупные кнопки, удобно с телефона.</p>
+        <a class="btn wa" data-wa="redesign" href="#contact">Прислать ссылку на свой сайт</a>
+        <small class="note">Пример придуман, чтобы показать разницу.</small></div>
+      <div class="compare" id="compare">
+        <div class="after" id="after"></div>
+        <div class="before" aria-hidden="true"><div class="old">
+          <div class="old-h">*** КОФЕЙНЯ «ЗЕРНО» ***</div>
+          <div class="old-b"><div class="old-m"><span>Главная</span><span>О нас</span><span>Наше меню (doc)</span><span>Гостевая книга</span><span>Контакты</span></div>
+          <div><p class="old-t">Добро пожаловать на наш сайт!!!</p><p>Наша компания рада приветствовать Вас на официальном сайте. Мы работаем на рынке много лет и предлагаем широкий ассортимент продукции.</p><p class="old-n">НОВИНКА! Скачайте прайс</p><p>Вы посетитель № 004512</p></div></div></div></div>
+        <span class="tag l">До</span><span class="tag r">После</span><div class="handle"></div>
+        <input type="range" id="cmp" min="0" max="100" value="46" aria-label="Сравнить сайт до и после">
+      </div>
+    </div>
+  </section>
+
+  <section class="band field marble" id="price">
+    <div class="wrap calc">
+      <div class="calc-l"><h2>Сколько будет стоить сайт</h2>
+        <fieldset><legend>Что нужно</legend><div class="types" id="types"></div></fieldset>
+        <div class="pages"><label for="pages">Сколько страниц</label><output id="pagesOut" for="pages"></output><input type="range" id="pages" min="1" max="20" value="1"></div>
+        <fieldset><legend>Что добавить</legend><div class="chips" id="options"></div></fieldset>
+        <label class="check"><input type="checkbox" id="urgent"><span>Нужно срочно</span></label>
+      </div>
+      <aside class="bill"><p>Примерно</p><div class="sum" id="sum"></div><p id="days"></p><ul id="lines"></ul>
+        <a class="btn wa" data-wa="calc" href="#contact">Отправить расчёт в WhatsApp</a>
+        <small>Точную цену назову после разговора.</small></aside>
+    </div>
+  </section>
+
+  <section class="band" id="process">
+    <div class="wrap"><h2>Как идёт работа</h2><ol class="steps" id="steps"></ol></div>
+    <div class="wrap faq"><h2>Частые вопросы</h2><div id="faq"></div></div>
+  </section>
+
+  <section class="band field" id="contact">
+    <div class="wrap pair">
+      <form id="brief">
+        <h2>Расскажите о своём сайте</h2>
+        <p>Заполните что знаете. Сообщение соберётся само, останется нажать «Отправить» в WhatsApp.</p>
+        <div class="two"><div><label for="bName">Как вас зовут</label><input id="bName" autocomplete="name"></div><div><label for="bBiz">Чем занимаетесь</label><input id="bBiz" placeholder="Например, пекарня"></div></div>
+        <label for="bText">Какой сайт нужен</label><textarea id="bText" rows="4" placeholder="Что на нём должно быть, какие сайты нравятся"></textarea>
+        <label for="bWhen">Когда нужен</label><select id="bWhen"><option>Не спешу</option><option>В течение месяца</option><option>Как можно скорее</option></select>
+      </form>
+      <div class="chat">
+        <div class="chat-h"><img id="me" alt="Нурали Батырбеков" hidden><div><b>Нурали Батырбеков</b><span id="clock"></span></div></div>
+        <div class="chat-b"><p id="msg"></p></div>
+        <div class="chat-f"><a class="btn wa" data-wa="brief" href="#contact">Отправить в WhatsApp</a><button class="btn ghost" id="copyMsg" type="button">Скопировать текст</button></div>
+      </div>
+    </div>
+    <footer class="wrap foot">
+      <div><strong>Нурали Батырбеков</strong><span>Разработка сайтов на заказ, Бишкек</span></div>
+      <ul id="links"></ul>
+      <button class="btn ghost" id="vcard" type="button" hidden>Сохранить контакт</button>
+      <figure id="qrBox" hidden><div id="qr"></div><figcaption>Наведите камеру телефона, откроется WhatsApp</figcaption></figure>
+    </footer>
+  </section>
+</main>
+
+<a class="fab" data-wa="fab" href="#contact" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.9-1.3A9.4 9.4 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 7.3c-.9.5-1.2 1.7-.6 3.1 1 2.4 3.1 4.5 5.6 5.5 1.4.5 2.6.2 3-.8.2-.5.1-.9-.3-1.1l-1.7-.9c-.4-.2-.7-.1-1 .2l-.6.8c-1.5-.7-2.6-1.8-3.3-3.3l.7-.6c.3-.3.4-.6.2-1l-.8-1.7c-.2-.4-.7-.5-1.2-.2z" fill="currentColor"/></svg></a>
+
+<dialog id="case" aria-labelledby="caseT"><div id="caseBody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<noscript><p style="padding:24px">Включите JavaScript, чтобы увидеть работы и калькулятор.</p></noscript>
+
+<script src="js/config.js"></script>
+<script src="js/works.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
